@@ -6,6 +6,7 @@ obj/
 
 ## Coverage output
 coverage/
+coverage-raw/
 **/TestResults/
 *.trx
 

@@ -78,6 +78,20 @@ public class PreconditionRejectionIntegrationTests
     }
 
     [Fact]
+    public async Task ProcessStep_WhenNoProcessRunning_ReturnsConflict()
+    {
+        using var factory = new EquipmentApiFactory { OptionsOverride = TestOptions.NeverFailInit() };
+        using var client = factory.CreateClient();
+        await client.PostAsync("/api/equipment/initialize", null);
+
+        var response = await client.PostAsync("/api/equipment/process/step", null);
+
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        var error = await response.Content.ReadFromJsonAsync<ErrorResponse>();
+        Assert.Contains("Running", error!.Error);
+    }
+
+    [Fact]
     public async Task CompleteMaintenance_WithoutBeginningIt_ReturnsConflict()
     {
         using var factory = new EquipmentApiFactory { OptionsOverride = TestOptions.NeverFailInit() };

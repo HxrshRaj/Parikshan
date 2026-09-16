@@ -52,6 +52,21 @@ public class ValidationIntegrationTests
     }
 
     [Fact]
+    public async Task RunProcess_WithZeroStepCount_ReturnsBadRequest()
+    {
+        // Exercises the /process/run endpoint's ExecuteWithResult error path specifically,
+        // as distinct from /process/start's void Execute path covered above.
+        using var factory = new EquipmentApiFactory { OptionsOverride = TestOptions.NeverFailInit() };
+        using var client = factory.CreateClient();
+        await client.PostAsync("/api/equipment/initialize", null);
+        await client.PostAsJsonAsync("/api/equipment/wafer/load", new LoadWaferRequest("W1"));
+
+        var response = await client.PostAsJsonAsync("/api/equipment/process/run", new StartProcessRequest("R", StepCount: 0, StepFailureRate: 0.0));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
     public async Task StartProcess_WithBlankRecipeId_ReturnsBadRequest()
     {
         using var factory = new EquipmentApiFactory { OptionsOverride = TestOptions.NeverFailInit() };
