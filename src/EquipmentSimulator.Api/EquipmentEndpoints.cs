@@ -27,6 +27,12 @@ public static class EquipmentEndpoints
         group.MapPost("/initialize", (WaferHandlingRobot robot) =>
             Execute(robot, robot.Initialize));
 
+        group.MapPost("/initialize/begin", (WaferHandlingRobot robot) =>
+            Execute(robot, robot.BeginInitialize));
+
+        group.MapPost("/initialize/complete", (WaferHandlingRobot robot) =>
+            Execute(robot, robot.CompleteInitialize));
+
         group.MapPost("/wafer/load", (WaferHandlingRobot robot, LoadWaferRequest request) =>
             Execute(robot, () => robot.LoadWafer(request.WaferId)));
 

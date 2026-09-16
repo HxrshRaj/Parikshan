@@ -54,13 +54,29 @@ public sealed class WaferHandlingRobot
 
     // ----- Operations -----------------------------------------------------
 
-    /// <summary>Runs power-on self-test. Idle -> Initializing -> (Ready | Error).</summary>
-    public void Initialize()
+    /// <summary>
+    /// Begins power-on self-test. Idle -> Initializing. Split from
+    /// <see cref="CompleteInitialize"/> so the equipment genuinely sits in
+    /// the Initializing state between the two calls - a caller (or an
+    /// operator) can interleave an <see cref="EmergencyStop"/> there, which
+    /// a single synchronous Initialize() call could never allow since no
+    /// other operation could run while it held the equipment lock.
+    /// </summary>
+    public void BeginInitialize()
     {
         lock (_sync)
         {
-            EnsureState(nameof(Initialize), EquipmentState.Idle);
+            EnsureState(nameof(BeginInitialize), EquipmentState.Idle);
             TransitionTo(EquipmentState.Initializing, "Initialize requested");
+        }
+    }
+
+    /// <summary>Runs the self-test and resolves Initializing -> (Ready | Error). Requires Initializing state.</summary>
+    public void CompleteInitialize()
+    {
+        lock (_sync)
+        {
+            EnsureState(nameof(CompleteInitialize), EquipmentState.Initializing);
 
             var selfTestFailed = _randomSource.NextDouble() < _options.InitializationFailureRate;
             if (selfTestFailed)
@@ -71,6 +87,16 @@ public sealed class WaferHandlingRobot
             {
                 TransitionTo(EquipmentState.Ready, "Power-on self-test passed");
             }
+        }
+    }
+
+    /// <summary>Convenience wrapper that runs the full Idle -> Initializing -> (Ready | Error) sequence in one call.</summary>
+    public void Initialize()
+    {
+        lock (_sync)
+        {
+            BeginInitialize();
+            CompleteInitialize();
         }
     }
 
