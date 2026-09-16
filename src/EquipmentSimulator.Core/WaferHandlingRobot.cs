@@ -32,8 +32,17 @@ public sealed class WaferHandlingRobot
         EquipmentOptions? options = null,
         ILogger<WaferHandlingRobot>? logger = null)
     {
-        _randomSource = randomSource ?? new SystemRandomSource();
         _options = options ?? EquipmentOptions.Default;
+        if (_options.SensorProfiles.Count == 0)
+        {
+            // Without this guard, RunDiagnostics() would vacuously report Passed=true
+            // (LINQ .All() on an empty sequence is true) for equipment with no sensors
+            // configured, letting an operator believe a self-test ran and passed when
+            // nothing was actually checked. See docs/bugs-found.md.
+            throw new ArgumentException("EquipmentOptions.SensorProfiles must contain at least one sensor.", nameof(options));
+        }
+
+        _randomSource = randomSource ?? new SystemRandomSource();
         _logger = logger ?? NullLogger<WaferHandlingRobot>.Instance;
     }
 

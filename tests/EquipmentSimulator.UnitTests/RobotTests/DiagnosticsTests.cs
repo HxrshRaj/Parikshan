@@ -87,6 +87,18 @@ public class DiagnosticsTests
     }
 
     [Fact]
+    public void RunDiagnostics_WithNoConfiguredSensors_DoesNotSilentlyReportPass()
+    {
+        // A robot misconfigured with zero sensor profiles must fail fast rather than
+        // let RunDiagnostics() vacuously report Passed=true (LINQ .All() on an empty
+        // sequence is true), which would let an operator believe the equipment was
+        // verified healthy when nothing was actually checked.
+        var options = new EquipmentOptions { SensorProfiles = Array.Empty<SensorProfile>() };
+
+        Assert.Throws<ArgumentException>(() => new WaferHandlingRobot(RobotTestHelpers.NeverFail(), options));
+    }
+
+    [Fact]
     public void RunDiagnostics_FailedRun_IsLoggedWithOutOfRangeDetail()
     {
         var robot = new WaferHandlingRobot(new ScriptedRandomSource(0.999999), SingleSensorOptions);
