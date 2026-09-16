@@ -1,0 +1,14 @@
+## .NET
+bin/
+obj/
+*.user
+.vs/
+
+## Coverage output
+coverage/
+**/TestResults/
+*.trx
+
+## OS
+.DS_Store
+Thumbs.db
