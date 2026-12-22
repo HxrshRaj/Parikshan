@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>QR-0001 rev 1 - Equipment Qualification Report</title><style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1100px;margin:24px auto;color:#1b1b1b;font-size:14px}h1{font-size:22px;margin:0}h2{font-size:17px;border-bottom:2px solid #333;padding-bottom:4px;margin-top:28px}table{border-collapse:collapse;width:100%;margin-top:8px}th,td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:top}th{background:#eee}.pass{color:#0a6b2d;font-weight:600}.fail{color:#b00020;font-weight:600}.banner{background:#fff4ce;border:1px solid #c9a400;padding:8px 10px;margin:12px 0}.mono{font-family:Consolas,monospace;font-size:12px;word-break:break-all}.sig td{height:42px}</style></head><body>
+<h1>Equipment Qualification Report (IQ / OQ / PQ)</h1>
+<div class="banner"><strong>SIMULATED EQUIPMENT.</strong> This report qualifies the Parikshan wafer-handling robot <em>simulator</em>, not a physical tool. Throughput is computed from a simulated cycle-time model. Signature lines are blank placeholders for a human reviewer; this is not a 21 CFR Part 11 electronic signature.</div>
+<table><tr><th>Report number</th><td>QR-0001</td><th>Revision</th><td>1</td></tr><tr><th>Equipment ID</th><td>PRK-WHR-01 (simulated)</td><th>Software version</th><td>1.0.0.0</td></tr><tr><th>Source revision</th><td class="mono">ab1b9ff96a55fa33dea5c572ed09c002860be133</td><th>Executed (UTC)</th><td>2026-12-22 08:03:11</td></tr><tr><th>Executed by</th><td>automated-protocol</td><th>Overall result</th><td class="pass">PASS</td></tr><tr><th>Tests</th><td colspan="3">53 executed, 53 passed, 0 failed</td></tr></table>
+<h2>IQ - Installation Qualification: <span class="pass">PASS</span></h2>
+<table><tr><th>ID</th><th>Test</th><th>Acceptance criterion</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+<tr><td>IQ-001</td><td>.NET runtime version</td><td>Runtime major version equals 8</td><td class="mono">8.x</td><td class="mono">8.0.34</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-002</td><td>Simulator core assembly version</td><td>Installed EquipmentSimulator.Core version equals the approved version</td><td class="mono">1.0.0.0</td><td class="mono">1.0.0.0</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-003</td><td>Configuration checksum</td><td>SHA-256 of the installed equipment configuration equals the approved baseline</td><td class="mono">9683e64d6257e4773b23705e4fa23a6d166cc2554da05ab4c03af25d56411b9f</td><td class="mono">9683e64d6257e4773b23705e4fa23a6d166cc2554da05ab4c03af25d56411b9f</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-004</td><td>Self-test failure rate within limit</td><td>InitializationFailureRate &lt;= 0.05</td><td class="mono">&lt;= 0.05</td><td class="mono">0.02</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-005</td><td>Required sensor present: ChamberTemperatureC</td><td>Sensor is configured</td><td class="mono">present</td><td class="mono">present</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-006</td><td>Sensor range sane: ChamberTemperatureC</td><td>MinValid &lt;= Nominal &lt;= MaxValid</td><td class="mono">nominal inside valid band</td><td class="mono">min=55 nominal=65 max=75</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-007</td><td>Required sensor present: ChamberPressureTorr</td><td>Sensor is configured</td><td class="mono">present</td><td class="mono">present</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-008</td><td>Sensor range sane: ChamberPressureTorr</td><td>MinValid &lt;= Nominal &lt;= MaxValid</td><td class="mono">nominal inside valid band</td><td class="mono">min=0.8 nominal=1.2 max=1.6</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-009</td><td>Required sensor present: ArmVibrationMm</td><td>Sensor is configured</td><td class="mono">present</td><td class="mono">present</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-010</td><td>Sensor range sane: ArmVibrationMm</td><td>MinValid &lt;= Nominal &lt;= MaxValid</td><td class="mono">nominal inside valid band</td><td class="mono">min=0 nominal=0.05 max=0.15</td><td class="pass">PASS</td></tr>
+<tr><td>IQ-011</td><td>Approved recipe installed: PLASMA-ETCH</td><td>Recipe exists and has an approved, active version</td><td class="mono">active version present</td><td class="mono">v1 checksum 7891598b7c77</td><td class="pass">PASS</td></tr>
+</table>
+<h2>OQ - Operational Qualification: <span class="pass">PASS</span></h2>
+<table><tr><th>ID</th><th>Test</th><th>Acceptance criterion</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+<tr><td>OQ-001</td><td>Power-on self-test pass</td><td>Initialize with a passing self-test ends in Ready</td><td class="mono">Ready</td><td class="mono">Ready</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-002</td><td>Power-on self-test fail</td><td>A failing self-test ends in Error, not Ready</td><td class="mono">Error</td><td class="mono">Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-003</td><td>Load wafer</td><td>Load in Ready marks the wafer present with its ID</td><td class="mono">present:OQ-W01</td><td class="mono">present:OQ-W01</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-004</td><td>Double-load interlock</td><td>Loading onto an occupied handler is refused</td><td class="mono">rejected</td><td class="mono">rejected</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-005</td><td>Unload wafer</td><td>Unload clears wafer presence</td><td class="mono">absent</td><td class="mono">absent</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-006</td><td>No-wafer process interlock</td><td>Starting a process with no wafer is refused</td><td class="mono">rejected</td><td class="mono">rejected</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-007</td><td>Load refused before initialization</td><td>Load in Idle is refused</td><td class="mono">rejected</td><td class="mono">rejected</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-008</td><td>Recipe runs to completion</td><td>5-step recipe completes all steps and returns to Ready</td><td class="mono">completed:5:Ready</td><td class="mono">completed:5:Ready</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-009</td><td>Step failure detection</td><td>A forced failure at step 3 aborts with 2 steps done and Error state</td><td class="mono">aborted:2:Error</td><td class="mono">aborted:2:Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-010</td><td>Pause and resume</td><td>Pause enters Paused; Resume returns to Running</td><td class="mono">Paused&gt;Running</td><td class="mono">Paused&gt;Running</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-011</td><td>Operator stop</td><td>Stop mid-process returns to Ready with the wafer still present</td><td class="mono">Ready:present</td><td class="mono">Ready:present</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-012</td><td>Emergency stop from Initializing</td><td>E-stop from Initializing ends in Error</td><td class="mono">Error</td><td class="mono">Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-013</td><td>Emergency stop from Ready</td><td>E-stop from Ready ends in Error</td><td class="mono">Error</td><td class="mono">Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-014</td><td>Emergency stop from Running</td><td>E-stop from Running ends in Error</td><td class="mono">Error</td><td class="mono">Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-015</td><td>Emergency stop from Paused</td><td>E-stop from Paused ends in Error</td><td class="mono">Error</td><td class="mono">Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-016</td><td>Emergency stop refused when already safe</td><td>E-stop in Idle is refused (nothing to stop)</td><td class="mono">rejected</td><td class="mono">rejected</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-017</td><td>Diagnostics in spec</td><td>Configured sensors at nominal pass diagnostics; state unchanged</td><td class="mono">passed:Idle</td><td class="mono">passed:Idle</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-018</td><td>Lower limit inclusive: ChamberTemperatureC</td><td>A reading exactly at MinValid is in spec</td><td class="mono">passed</td><td class="mono">passed</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-019</td><td>Upper limit inclusive: ChamberTemperatureC</td><td>A reading exactly at MaxValid is in spec</td><td class="mono">passed</td><td class="mono">passed</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-020</td><td>Above upper limit: ChamberTemperatureC</td><td>A reading above MaxValid fails diagnostics and faults the tool</td><td class="mono">failed:Error</td><td class="mono">failed:Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-021</td><td>Below lower limit: ChamberTemperatureC</td><td>A reading below MinValid fails diagnostics and faults the tool</td><td class="mono">failed:Error</td><td class="mono">failed:Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-022</td><td>Lower limit inclusive: ChamberPressureTorr</td><td>A reading exactly at MinValid is in spec</td><td class="mono">passed</td><td class="mono">passed</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-023</td><td>Upper limit inclusive: ChamberPressureTorr</td><td>A reading exactly at MaxValid is in spec</td><td class="mono">passed</td><td class="mono">passed</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-024</td><td>Above upper limit: ChamberPressureTorr</td><td>A reading above MaxValid fails diagnostics and faults the tool</td><td class="mono">failed:Error</td><td class="mono">failed:Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-025</td><td>Below lower limit: ChamberPressureTorr</td><td>A reading below MinValid fails diagnostics and faults the tool</td><td class="mono">failed:Error</td><td class="mono">failed:Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-026</td><td>Lower limit inclusive: ArmVibrationMm</td><td>A reading exactly at MinValid is in spec</td><td class="mono">passed</td><td class="mono">passed</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-027</td><td>Upper limit inclusive: ArmVibrationMm</td><td>A reading exactly at MaxValid is in spec</td><td class="mono">passed</td><td class="mono">passed</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-028</td><td>Above upper limit: ArmVibrationMm</td><td>A reading above MaxValid fails diagnostics and faults the tool</td><td class="mono">failed:Error</td><td class="mono">failed:Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-029</td><td>Below lower limit: ArmVibrationMm</td><td>A reading below MinValid fails diagnostics and faults the tool</td><td class="mono">failed:Error</td><td class="mono">failed:Error</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-030</td><td>Diagnostics refused mid-process</td><td>Diagnostics cannot run while Running</td><td class="mono">rejected</td><td class="mono">rejected</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-031</td><td>Minimum recipe length</td><td>A 1-step recipe runs and completes</td><td class="mono">completed:1</td><td class="mono">completed:1</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-032</td><td>Zero-step recipe refused</td><td>StepCount = 0 is rejected at definition time</td><td class="mono">rejected</td><td class="mono">rejected</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-033</td><td>Failure rate above 1 refused</td><td>StepFailureRate &gt; 1 is rejected</td><td class="mono">rejected</td><td class="mono">rejected</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-034</td><td>Failure rate 1.0 always faults</td><td>StepFailureRate = 1 fails the first step</td><td class="mono">aborted:0</td><td class="mono">aborted:0</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-035</td><td>Fault recovery through maintenance</td><td>Error &gt; Maintenance &gt; Idle, wafer cleared</td><td class="mono">Idle:absent</td><td class="mono">Idle:absent</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-036</td><td>No restart from Error without maintenance</td><td>Initialize in Error is refused</td><td class="mono">rejected</td><td class="mono">rejected</td><td class="pass">PASS</td></tr>
+<tr><td>OQ-037</td><td>Every state reachable</td><td>All 7 equipment states were entered during OQ</td><td class="mono">7/7</td><td class="mono">7/7</td><td class="pass">PASS</td></tr>
+</table>
+<h2>PQ - Performance Qualification: <span class="pass">PASS</span></h2>
+<table><tr><th>ID</th><th>Test</th><th>Acceptance criterion</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+<tr><td>PQ-001</td><td>Yield</td><td>Yield &gt;= 97% over 1000 cycles</td><td class="mono">&gt;= 97%</td><td class="mono">98.7%</td><td class="pass">PASS</td></tr>
+<tr><td>PQ-002</td><td>Throughput (simulated time model)</td><td>Throughput &gt;= 10 wafers/hour</td><td class="mono">&gt;= 10 wph</td><td class="mono">13.66 wph</td><td class="pass">PASS</td></tr>
+<tr><td>PQ-003</td><td>Fault rate</td><td>(process + self-test faults) / cycles &lt;= 3%</td><td class="mono">&lt;= 3%</td><td class="mono">1.3%</td><td class="pass">PASS</td></tr>
+<tr><td>PQ-004</td><td>No unexpected controller rejections</td><td>Zero commands refused during the production sequence</td><td class="mono">0</td><td class="mono">0</td><td class="pass">PASS</td></tr>
+<tr><td>PQ-005</td><td>Wafer accounting</td><td>Completed + scrapped wafers equals cycles attempted</td><td class="mono">1000</td><td class="mono">1000</td><td class="pass">PASS</td></tr>
+</table>
+<table><tr><th>Cycles</th><th>Completed</th><th>Process faults</th><th>Self-test faults</th><th>Recoveries</th><th>Simulated hours</th><th>Wall clock (ms)</th></tr><tr><td>1000</td><td>987</td><td>13</td><td>0</td><td>13</td><td>72.275</td><td>3.7</td></tr></table>
+<h2>Record integrity</h2><p>SHA-256 of the JSON record (<code>QR-0001.json</code>):</p><p class="mono">98c47231b2a45a0492c7437d7f247501a04f03ca38258f5bb886fd0043202ec5</p>
+<h2>Sign-off</h2><table class="sig"><tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr><tr><td>Executed by (automated protocol)</td><td>automated-protocol</td><td>n/a - automated</td><td>2026-12-22</td></tr><tr><td>Reviewed by</td><td></td><td></td><td></td></tr><tr><td>Approved by (Quality)</td><td></td><td></td><td></td></tr></table>
+</body></html>

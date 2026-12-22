@@ -1,0 +1,12 @@
+[
+  {
+    "ReportNumber": "QR-0001",
+    "Revision": 1,
+    "ExecutedUtc": "2026-12-22T08:03:11.3704145+00:00",
+    "Passed": true,
+    "PassedCount": 53,
+    "FailedCount": 0,
+    "RecordHash": "98c47231b2a45a0492c7437d7f247501a04f03ca38258f5bb886fd0043202ec5",
+    "SourceRevision": "ab1b9ff96a55fa33dea5c572ed09c002860be133"
+  }
+]

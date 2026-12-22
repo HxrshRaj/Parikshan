@@ -1,0 +1,504 @@
+{
+  "reportNumber": "QR-0001",
+  "revision": 1,
+  "equipmentId": "PRK-WHR-01 (simulated)",
+  "softwareVersion": "1.0.0.0",
+  "sourceRevision": "ab1b9ff96a55fa33dea5c572ed09c002860be133",
+  "executedUtc": "2026-12-22T08:03:11.3704145+00:00",
+  "executedBy": "automated-protocol",
+  "results": [
+    {
+      "testId": "IQ-001",
+      "phase": "IQ",
+      "title": ".NET runtime version",
+      "acceptanceCriterion": "Runtime major version equals 8",
+      "expected": "8.x",
+      "actual": "8.0.34",
+      "passed": true
+    },
+    {
+      "testId": "IQ-002",
+      "phase": "IQ",
+      "title": "Simulator core assembly version",
+      "acceptanceCriterion": "Installed EquipmentSimulator.Core version equals the approved version",
+      "expected": "1.0.0.0",
+      "actual": "1.0.0.0",
+      "passed": true
+    },
+    {
+      "testId": "IQ-003",
+      "phase": "IQ",
+      "title": "Configuration checksum",
+      "acceptanceCriterion": "SHA-256 of the installed equipment configuration equals the approved baseline",
+      "expected": "9683e64d6257e4773b23705e4fa23a6d166cc2554da05ab4c03af25d56411b9f",
+      "actual": "9683e64d6257e4773b23705e4fa23a6d166cc2554da05ab4c03af25d56411b9f",
+      "passed": true
+    },
+    {
+      "testId": "IQ-004",
+      "phase": "IQ",
+      "title": "Self-test failure rate within limit",
+      "acceptanceCriterion": "InitializationFailureRate \u003C= 0.05",
+      "expected": "\u003C= 0.05",
+      "actual": "0.02",
+      "passed": true
+    },
+    {
+      "testId": "IQ-005",
+      "phase": "IQ",
+      "title": "Required sensor present: ChamberTemperatureC",
+      "acceptanceCriterion": "Sensor is configured",
+      "expected": "present",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "testId": "IQ-006",
+      "phase": "IQ",
+      "title": "Sensor range sane: ChamberTemperatureC",
+      "acceptanceCriterion": "MinValid \u003C= Nominal \u003C= MaxValid",
+      "expected": "nominal inside valid band",
+      "actual": "min=55 nominal=65 max=75",
+      "passed": true
+    },
+    {
+      "testId": "IQ-007",
+      "phase": "IQ",
+      "title": "Required sensor present: ChamberPressureTorr",
+      "acceptanceCriterion": "Sensor is configured",
+      "expected": "present",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "testId": "IQ-008",
+      "phase": "IQ",
+      "title": "Sensor range sane: ChamberPressureTorr",
+      "acceptanceCriterion": "MinValid \u003C= Nominal \u003C= MaxValid",
+      "expected": "nominal inside valid band",
+      "actual": "min=0.8 nominal=1.2 max=1.6",
+      "passed": true
+    },
+    {
+      "testId": "IQ-009",
+      "phase": "IQ",
+      "title": "Required sensor present: ArmVibrationMm",
+      "acceptanceCriterion": "Sensor is configured",
+      "expected": "present",
+      "actual": "present",
+      "passed": true
+    },
+    {
+      "testId": "IQ-010",
+      "phase": "IQ",
+      "title": "Sensor range sane: ArmVibrationMm",
+      "acceptanceCriterion": "MinValid \u003C= Nominal \u003C= MaxValid",
+      "expected": "nominal inside valid band",
+      "actual": "min=0 nominal=0.05 max=0.15",
+      "passed": true
+    },
+    {
+      "testId": "IQ-011",
+      "phase": "IQ",
+      "title": "Approved recipe installed: PLASMA-ETCH",
+      "acceptanceCriterion": "Recipe exists and has an approved, active version",
+      "expected": "active version present",
+      "actual": "v1 checksum 7891598b7c77",
+      "passed": true
+    },
+    {
+      "testId": "OQ-001",
+      "phase": "OQ",
+      "title": "Power-on self-test pass",
+      "acceptanceCriterion": "Initialize with a passing self-test ends in Ready",
+      "expected": "Ready",
+      "actual": "Ready",
+      "passed": true
+    },
+    {
+      "testId": "OQ-002",
+      "phase": "OQ",
+      "title": "Power-on self-test fail",
+      "acceptanceCriterion": "A failing self-test ends in Error, not Ready",
+      "expected": "Error",
+      "actual": "Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-003",
+      "phase": "OQ",
+      "title": "Load wafer",
+      "acceptanceCriterion": "Load in Ready marks the wafer present with its ID",
+      "expected": "present:OQ-W01",
+      "actual": "present:OQ-W01",
+      "passed": true
+    },
+    {
+      "testId": "OQ-004",
+      "phase": "OQ",
+      "title": "Double-load interlock",
+      "acceptanceCriterion": "Loading onto an occupied handler is refused",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true
+    },
+    {
+      "testId": "OQ-005",
+      "phase": "OQ",
+      "title": "Unload wafer",
+      "acceptanceCriterion": "Unload clears wafer presence",
+      "expected": "absent",
+      "actual": "absent",
+      "passed": true
+    },
+    {
+      "testId": "OQ-006",
+      "phase": "OQ",
+      "title": "No-wafer process interlock",
+      "acceptanceCriterion": "Starting a process with no wafer is refused",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true
+    },
+    {
+      "testId": "OQ-007",
+      "phase": "OQ",
+      "title": "Load refused before initialization",
+      "acceptanceCriterion": "Load in Idle is refused",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true
+    },
+    {
+      "testId": "OQ-008",
+      "phase": "OQ",
+      "title": "Recipe runs to completion",
+      "acceptanceCriterion": "5-step recipe completes all steps and returns to Ready",
+      "expected": "completed:5:Ready",
+      "actual": "completed:5:Ready",
+      "passed": true
+    },
+    {
+      "testId": "OQ-009",
+      "phase": "OQ",
+      "title": "Step failure detection",
+      "acceptanceCriterion": "A forced failure at step 3 aborts with 2 steps done and Error state",
+      "expected": "aborted:2:Error",
+      "actual": "aborted:2:Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-010",
+      "phase": "OQ",
+      "title": "Pause and resume",
+      "acceptanceCriterion": "Pause enters Paused; Resume returns to Running",
+      "expected": "Paused\u003ERunning",
+      "actual": "Paused\u003ERunning",
+      "passed": true
+    },
+    {
+      "testId": "OQ-011",
+      "phase": "OQ",
+      "title": "Operator stop",
+      "acceptanceCriterion": "Stop mid-process returns to Ready with the wafer still present",
+      "expected": "Ready:present",
+      "actual": "Ready:present",
+      "passed": true
+    },
+    {
+      "testId": "OQ-012",
+      "phase": "OQ",
+      "title": "Emergency stop from Initializing",
+      "acceptanceCriterion": "E-stop from Initializing ends in Error",
+      "expected": "Error",
+      "actual": "Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-013",
+      "phase": "OQ",
+      "title": "Emergency stop from Ready",
+      "acceptanceCriterion": "E-stop from Ready ends in Error",
+      "expected": "Error",
+      "actual": "Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-014",
+      "phase": "OQ",
+      "title": "Emergency stop from Running",
+      "acceptanceCriterion": "E-stop from Running ends in Error",
+      "expected": "Error",
+      "actual": "Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-015",
+      "phase": "OQ",
+      "title": "Emergency stop from Paused",
+      "acceptanceCriterion": "E-stop from Paused ends in Error",
+      "expected": "Error",
+      "actual": "Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-016",
+      "phase": "OQ",
+      "title": "Emergency stop refused when already safe",
+      "acceptanceCriterion": "E-stop in Idle is refused (nothing to stop)",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true
+    },
+    {
+      "testId": "OQ-017",
+      "phase": "OQ",
+      "title": "Diagnostics in spec",
+      "acceptanceCriterion": "Configured sensors at nominal pass diagnostics; state unchanged",
+      "expected": "passed:Idle",
+      "actual": "passed:Idle",
+      "passed": true
+    },
+    {
+      "testId": "OQ-018",
+      "phase": "OQ",
+      "title": "Lower limit inclusive: ChamberTemperatureC",
+      "acceptanceCriterion": "A reading exactly at MinValid is in spec",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "testId": "OQ-019",
+      "phase": "OQ",
+      "title": "Upper limit inclusive: ChamberTemperatureC",
+      "acceptanceCriterion": "A reading exactly at MaxValid is in spec",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "testId": "OQ-020",
+      "phase": "OQ",
+      "title": "Above upper limit: ChamberTemperatureC",
+      "acceptanceCriterion": "A reading above MaxValid fails diagnostics and faults the tool",
+      "expected": "failed:Error",
+      "actual": "failed:Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-021",
+      "phase": "OQ",
+      "title": "Below lower limit: ChamberTemperatureC",
+      "acceptanceCriterion": "A reading below MinValid fails diagnostics and faults the tool",
+      "expected": "failed:Error",
+      "actual": "failed:Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-022",
+      "phase": "OQ",
+      "title": "Lower limit inclusive: ChamberPressureTorr",
+      "acceptanceCriterion": "A reading exactly at MinValid is in spec",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "testId": "OQ-023",
+      "phase": "OQ",
+      "title": "Upper limit inclusive: ChamberPressureTorr",
+      "acceptanceCriterion": "A reading exactly at MaxValid is in spec",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "testId": "OQ-024",
+      "phase": "OQ",
+      "title": "Above upper limit: ChamberPressureTorr",
+      "acceptanceCriterion": "A reading above MaxValid fails diagnostics and faults the tool",
+      "expected": "failed:Error",
+      "actual": "failed:Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-025",
+      "phase": "OQ",
+      "title": "Below lower limit: ChamberPressureTorr",
+      "acceptanceCriterion": "A reading below MinValid fails diagnostics and faults the tool",
+      "expected": "failed:Error",
+      "actual": "failed:Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-026",
+      "phase": "OQ",
+      "title": "Lower limit inclusive: ArmVibrationMm",
+      "acceptanceCriterion": "A reading exactly at MinValid is in spec",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "testId": "OQ-027",
+      "phase": "OQ",
+      "title": "Upper limit inclusive: ArmVibrationMm",
+      "acceptanceCriterion": "A reading exactly at MaxValid is in spec",
+      "expected": "passed",
+      "actual": "passed",
+      "passed": true
+    },
+    {
+      "testId": "OQ-028",
+      "phase": "OQ",
+      "title": "Above upper limit: ArmVibrationMm",
+      "acceptanceCriterion": "A reading above MaxValid fails diagnostics and faults the tool",
+      "expected": "failed:Error",
+      "actual": "failed:Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-029",
+      "phase": "OQ",
+      "title": "Below lower limit: ArmVibrationMm",
+      "acceptanceCriterion": "A reading below MinValid fails diagnostics and faults the tool",
+      "expected": "failed:Error",
+      "actual": "failed:Error",
+      "passed": true
+    },
+    {
+      "testId": "OQ-030",
+      "phase": "OQ",
+      "title": "Diagnostics refused mid-process",
+      "acceptanceCriterion": "Diagnostics cannot run while Running",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true
+    },
+    {
+      "testId": "OQ-031",
+      "phase": "OQ",
+      "title": "Minimum recipe length",
+      "acceptanceCriterion": "A 1-step recipe runs and completes",
+      "expected": "completed:1",
+      "actual": "completed:1",
+      "passed": true
+    },
+    {
+      "testId": "OQ-032",
+      "phase": "OQ",
+      "title": "Zero-step recipe refused",
+      "acceptanceCriterion": "StepCount = 0 is rejected at definition time",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true
+    },
+    {
+      "testId": "OQ-033",
+      "phase": "OQ",
+      "title": "Failure rate above 1 refused",
+      "acceptanceCriterion": "StepFailureRate \u003E 1 is rejected",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true
+    },
+    {
+      "testId": "OQ-034",
+      "phase": "OQ",
+      "title": "Failure rate 1.0 always faults",
+      "acceptanceCriterion": "StepFailureRate = 1 fails the first step",
+      "expected": "aborted:0",
+      "actual": "aborted:0",
+      "passed": true
+    },
+    {
+      "testId": "OQ-035",
+      "phase": "OQ",
+      "title": "Fault recovery through maintenance",
+      "acceptanceCriterion": "Error \u003E Maintenance \u003E Idle, wafer cleared",
+      "expected": "Idle:absent",
+      "actual": "Idle:absent",
+      "passed": true
+    },
+    {
+      "testId": "OQ-036",
+      "phase": "OQ",
+      "title": "No restart from Error without maintenance",
+      "acceptanceCriterion": "Initialize in Error is refused",
+      "expected": "rejected",
+      "actual": "rejected",
+      "passed": true
+    },
+    {
+      "testId": "OQ-037",
+      "phase": "OQ",
+      "title": "Every state reachable",
+      "acceptanceCriterion": "All 7 equipment states were entered during OQ",
+      "expected": "7/7",
+      "actual": "7/7",
+      "passed": true
+    },
+    {
+      "testId": "PQ-001",
+      "phase": "PQ",
+      "title": "Yield",
+      "acceptanceCriterion": "Yield \u003E= 97% over 1000 cycles",
+      "expected": "\u003E= 97%",
+      "actual": "98.7%",
+      "passed": true
+    },
+    {
+      "testId": "PQ-002",
+      "phase": "PQ",
+      "title": "Throughput (simulated time model)",
+      "acceptanceCriterion": "Throughput \u003E= 10 wafers/hour",
+      "expected": "\u003E= 10 wph",
+      "actual": "13.66 wph",
+      "passed": true
+    },
+    {
+      "testId": "PQ-003",
+      "phase": "PQ",
+      "title": "Fault rate",
+      "acceptanceCriterion": "(process \u002B self-test faults) / cycles \u003C= 3%",
+      "expected": "\u003C= 3%",
+      "actual": "1.3%",
+      "passed": true
+    },
+    {
+      "testId": "PQ-004",
+      "phase": "PQ",
+      "title": "No unexpected controller rejections",
+      "acceptanceCriterion": "Zero commands refused during the production sequence",
+      "expected": "0",
+      "actual": "0",
+      "passed": true
+    },
+    {
+      "testId": "PQ-005",
+      "phase": "PQ",
+      "title": "Wafer accounting",
+      "acceptanceCriterion": "Completed \u002B scrapped wafers equals cycles attempted",
+      "expected": "1000",
+      "actual": "1000",
+      "passed": true
+    }
+  ],
+  "pqMetrics": {
+    "cyclesAttempted": 1000,
+    "wafersCompleted": 987,
+    "processFaults": 13,
+    "initializationFaults": 0,
+    "recoveries": 13,
+    "simulatedHours": 72.275,
+    "throughputWafersPerHour": 13.66,
+    "yieldPercent": 98.7,
+    "faultRatePercent": 1.3,
+    "unexpectedExceptions": 0,
+    "wallClockMilliseconds": 3.7
+  },
+  "overallPassed": true,
+  "passedCount": 53,
+  "failedCount": 0
+}

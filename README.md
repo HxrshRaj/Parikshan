@@ -26,8 +26,17 @@ All equipment, recipes and production data here are **simulated**.
 | **SECS/GEM (simplified)** | SECS-II codec + HSMS passive endpoint written here: S1F1/F2, S1F13/F14, S1F3/F4, S2F41/F42 remote commands, S6F11 event reports on every state change, S9 errors. A **simplified implementation of parts of SEMI E5/E37/E30, not certified.** | [docs/protocols.md](docs/protocols.md#secsgem-simplified) |
 | **Recipe change management** | Versioned recipes with checksums, field-level diffs, two-person approval before a version goes live, rollback, and a hash-chained audit trail. Every protocol refuses to run an unapproved recipe. | [docs/change-management.md](docs/change-management.md) |
 
-Measured on the committed qualification run (see `qualification/reports/`):
-PQ over 1000 simulated cycles, seed 20261222.
+Measured on the committed qualification run
+([`qualification/reports/QR-0001.html`](qualification/reports/QR-0001.html), simulated equipment):
+
+| | Result |
+|---|---|
+| IQ / OQ / PQ | 11/11, 37/37, 5/5 tests passed |
+| PQ cycles (seed 20261222) | 1000 attempted, 987 completed, 13 simulated process faults |
+| Yield | 98.7% (spec >= 97%) |
+| Throughput | 13.66 wafers/h on the simulated cycle-time model (spec >= 10) |
+| Fault rate | 1.3% (spec <= 3%) |
+| Interop | `interop_check.py` passed 14/14 checks with pymodbus 3.8.6 and asyncua 1.1.5 |
 
 ```bash
 dotnet run --project src/EquipmentSimulator.Api                       # REST :5087, OPC UA :4840, Modbus :5020, HSMS :5000
