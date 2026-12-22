@@ -25,6 +25,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\EquipmentSimulator.Core\EquipmentSimulator.Core.csproj" />
+    <ProjectReference Include="..\..\src\EquipmentSimulator.Qualification\EquipmentSimulator.Qualification.csproj" />
+    <ProjectReference Include="..\..\src\EquipmentSimulator.Protocols\EquipmentSimulator.Protocols.csproj" />
   </ItemGroup>
 
 </Project>

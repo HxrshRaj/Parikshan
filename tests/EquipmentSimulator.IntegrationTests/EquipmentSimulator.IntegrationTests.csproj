@@ -16,6 +16,8 @@
     </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.11" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="NModbus" Version="3.0.83" />
+    <PackageReference Include="OPCFoundation.NetStandard.Opc.Ua.Client" Version="1.5.378.210" />
     <PackageReference Include="xunit" Version="2.5.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
   </ItemGroup>
@@ -27,6 +29,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\EquipmentSimulator.Api\EquipmentSimulator.Api.csproj" />
     <ProjectReference Include="..\..\src\EquipmentSimulator.Core\EquipmentSimulator.Core.csproj" />
+    <ProjectReference Include="..\..\src\EquipmentSimulator.Protocols\EquipmentSimulator.Protocols.csproj" />
   </ItemGroup>
 
 </Project>

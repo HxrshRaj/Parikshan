@@ -125,13 +125,30 @@ reportgenerator -reports:"coverage-raw/*/coverage.cobertura.xml" -targetdir:cove
 
 ### Actual results (last full run)
 
-| Metric | Result |
+297 tests (262 unit + 35 integration), measured locally on .NET 8.0.428 /
+Windows 11 on 2026-12-22. CI re-measures on every push and prints the
+summary in the job log.
+
+| Metric | Before the qualification/protocol work (201 tests) | Now (297 tests) |
+|---|---|---|
+| Line coverage | 97.9% (467 / 477) | **98.2%** (2359 / 2401) |
+| Branch coverage | 89.4% (68 / 76) | **91.7%** (644 / 702) |
+| Method coverage | 96.2% (76 / 79) | **98.9%** (371 / 375) |
+
+| Assembly | Line |
 |---|---|
-| Line coverage | **97.9%** (467 / 477 coverable lines) |
-| Branch coverage | **89.4%** (68 / 76) |
-| Method coverage | **96.2%** (76 / 79) |
-| `EquipmentSimulator.Api` | 100% line |
-| `EquipmentSimulator.Core` | 97.3% line |
+| `EquipmentSimulator.Api` | 100% |
+| `EquipmentSimulator.Core` | 98.4% |
+| `EquipmentSimulator.Protocols` | 96.8% |
+| `EquipmentSimulator.Qualification` | 99.8% |
+
+The `EquipmentSimulator.QualificationCli` entry point (one line that calls
+`QualificationCommand.Run`) is not loaded by any test project, so coverlet does
+not measure it; the command logic it calls is covered in `QualificationTests`.
+
+Lowest-covered classes and why: `RobotOpcUaServer` (87.1%: the branch where the
+OPC UA stop exceeds its 10 s bound, and the invalid-certificate branch, are not
+forced), `HsmsHostClient` (90%: exception branches during socket teardown).
 
 ### What's NOT covered, and why
 

@@ -13,3 +13,4 @@ coverage-raw/
 ## OS
 .DS_Store
 Thumbs.db
+pki/

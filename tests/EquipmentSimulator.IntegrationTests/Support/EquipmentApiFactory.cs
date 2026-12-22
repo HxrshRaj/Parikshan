@@ -20,6 +20,10 @@ public sealed class EquipmentApiFactory : WebApplicationFactory<Program>
 
     protected override void ConfigureWebHost(Microsoft.AspNetCore.Hosting.IWebHostBuilder builder)
     {
+        // Protocol listeners bind fixed TCP ports; the REST suites run many hosts in
+        // parallel, so they are off here and tested on free ports in ProtocolTests.
+        builder.UseSetting("Protocols:Enabled", "false");
+
         if (OptionsOverride is not null)
         {
             builder.ConfigureServices(services =>

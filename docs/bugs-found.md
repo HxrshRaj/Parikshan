@@ -1,7 +1,7 @@
 # Bugs found during testing
 
 This project's tests are not a formality layered on top of already-correct
-code. All three bugs below were caught by tests written *before* the fix
+code. Bugs 1 to 3 below were caught by tests written *before* the fix
 existed, in the normal course of building out the unit and integration
 suites — not injected afterward for the sake of this document. Each entry
 gives the symptom, the root cause, the fix, and the regression test that now
@@ -133,6 +133,51 @@ if not, so a misconfigured robot fails fast and loudly at construction
 instead of silently lying about diagnostics results later.
 
 **Regression test:** [`DiagnosticsTests.RunDiagnostics_WithNoConfiguredSensors_DoesNotSilentlyReportPass`](../tests/EquipmentSimulator.UnitTests/RobotTests/DiagnosticsTests.cs)
+
+---
+
+## Bug 4 — OPC UA tags were stale right after a Modbus or SECS command <a id="bug-4"></a>
+
+**Found by:** `tools/python-clients/interop_check.py`, the cross-stack check
+that drives a running simulator with pymodbus and asyncua (not the .NET
+clients the test suite uses).
+
+**Symptom:** the check sent INITIALIZE, LOAD, RUN over Modbus (all
+acknowledged, Modbus state register = Ready), then opened an OPC UA session
+and read `Robot.State`. It got `Idle`. Polling on a timeline showed the value
+caught up within at most 500 ms.
+
+**Root cause:** the OPC UA node manager copied the gateway's state into its
+variables only on a 500 ms timer and after *its own* method calls. A command
+arriving through Modbus or SECS changed the robot but not the OPC UA
+variables until the next tick, so a read inside that window returned the
+previous state. The .NET integration test never caught it because it only
+changed state through OPC UA methods, which refreshed immediately.
+
+**Fix:** `EquipmentCommandGateway` raises `CommandExecuted` after every
+command, whatever protocol it came from, and the node manager refreshes on it.
+The timer remains for changes made outside the gateway (REST) and for sensor
+drift.
+
+**Regression test:** `OpcUaIntegrationTests.Command_from_another_protocol_is_visible_on_the_very_next_read`
+sets the refresh timer to **one hour**, executes a command through the
+gateway, and asserts the very next OPC UA read sees it. Only the
+command-driven refresh can make it pass.
+
+---
+
+## Known issue (mitigated, not root-caused) — OPC UA shutdown hang under coverage
+
+One full-suite run with coverage collection hung. A `--blame-hang-timeout`
+dump showed the host's shutdown thread blocked in
+`Opc.Ua.Server.MasterNodeManager.Dispose` (inside the OPC Foundation stack)
+during `ProtocolHostedService.StopAsync`, with no other thread holding the
+semaphore it waited on. It did not reproduce in 15 targeted repeat runs.
+Mitigation: protocol shutdown is now idempotent (each server is swapped out
+atomically and stopped once, in case the host's StopAsync and DisposeAsync
+overlap), and the OPC UA stop runs on the thread pool with a 10 s bound, so it
+cannot hang the host. CI runs the tests with `--blame-hang-timeout` so a
+recurrence produces a dump instead of a stuck job.
 
 ---
 

@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\EquipmentSimulator.Core\EquipmentSimulator.Core.csproj" />
+    <ProjectReference Include="..\EquipmentSimulator.Protocols\EquipmentSimulator.Protocols.csproj" />
   </ItemGroup>
 
 </Project>

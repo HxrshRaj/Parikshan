@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet restore
+      - run: dotnet build --no-restore -c Release
+      - name: Test with coverage
+        run: >
+          dotnet test --no-build -c Release
+          --collect:"XPlat Code Coverage" --results-directory ./coverage-raw
+          --blame-hang-timeout 3m --logger "trx;LogFilePrefix=results"
+      - name: Coverage summary
+        run: |
+          dotnet tool install -g dotnet-reportgenerator-globaltool
+          reportgenerator -reports:"coverage-raw/*/coverage.cobertura.xml" -targetdir:coverage -reporttypes:"TextSummary;MarkdownSummaryGithub"
+          cat coverage/Summary.txt
+          cat coverage/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Run IQ/OQ/PQ qualification (simulated equipment)
+        run: >
+          dotnet run --no-build -c Release --project src/EquipmentSimulator.QualificationCli --
+          --manifest qualification/iq-manifest.json --out qualification-ci
+          --executed-by "github-actions" --source-revision "${{ github.sha }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-and-qualification
+          path: |
+            coverage/
+            qualification-ci/
+            **/TestResults/**/*.dmp
+
+  interop:
+    # Drives a running simulator with independent non-.NET client stacks (pymodbus, asyncua).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: build-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r tools/python-clients/requirements.txt
+      - run: dotnet build -c Release src/EquipmentSimulator.Api
+      - name: Start simulator
+        run: |
+          nohup dotnet run --no-build -c Release --project src/EquipmentSimulator.Api --urls http://127.0.0.1:5087 > api.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:5087/api/equipment/status && break; sleep 1; done
+          sleep 3
+      - run: python tools/python-clients/interop_check.py
+      - if: always()
+        run: cat api.log
