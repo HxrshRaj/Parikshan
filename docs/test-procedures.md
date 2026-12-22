@@ -126,8 +126,10 @@ reportgenerator -reports:"coverage-raw/*/coverage.cobertura.xml" -targetdir:cove
 ### Actual results (last full run)
 
 297 tests (262 unit + 35 integration), measured locally on .NET 8.0.428 /
-Windows 11 on 2026-12-22. CI re-measures on every push and prints the
-summary in the job log.
+Windows 11 on 2026-12-22. CI re-measures on every push (Ubuntu) and prints
+the summary in the job log; the first CI run measured 98.6% line / 90.6%
+branch on Linux. The two differ slightly because some socket-teardown
+branches only run on one OS.
 
 | Metric | Before the qualification/protocol work (201 tests) | Now (297 tests) |
 |---|---|---|
