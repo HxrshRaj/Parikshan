@@ -1,0 +1,9 @@
+{
+  "equipmentId": "PRK-WHR-01 (simulated)",
+  "requiredRuntimeMajorVersion": 8,
+  "coreAssemblyVersion": "1.0.0.0",
+  "configurationChecksum": "9683e64d6257e4773b23705e4fa23a6d166cc2554da05ab4c03af25d56411b9f",
+  "requiredSensors": ["ChamberTemperatureC", "ChamberPressureTorr", "ArmVibrationMm"],
+  "maxInitializationFailureRate": 0.05,
+  "requiredRecipes": ["PLASMA-ETCH"]
+}
